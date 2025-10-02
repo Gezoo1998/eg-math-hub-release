@@ -78,7 +78,7 @@ export default function RootLayout({
       <body className={cairo.className} suppressHydrationWarning>
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="light"
           enableSystem
           disableTransitionOnChange
         >
