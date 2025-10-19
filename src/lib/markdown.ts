@@ -13,15 +13,38 @@ import { Article, ArticleMetadata } from '@/types'
 
 const articlesDirectory = path.join(process.cwd(), 'content/articles')
 
+function getAllMarkdownFiles(dir: string): string[] {
+  const files: string[] = []
+  
+  try {
+    const items = fs.readdirSync(dir)
+    
+    for (const item of items) {
+      const fullPath = path.join(dir, item)
+      const stat = fs.statSync(fullPath)
+      
+      if (stat.isDirectory()) {
+        // Recursively search subdirectories
+        files.push(...getAllMarkdownFiles(fullPath))
+      } else if (item.endsWith('.md')) {
+        files.push(fullPath)
+      }
+    }
+  } catch (error) {
+    console.error(`Error reading directory ${dir}:`, error)
+  }
+  
+  return files
+}
+
 export function getAllArticles(): Article[] {
   try {
-    const fileNames = fs.readdirSync(articlesDirectory)
-    const allArticles = fileNames
-      .filter(fileName => fileName.endsWith('.md'))
-      .map((fileName) => {
-        const slug = fileName.replace(/\.md$/, '')
-        const fullPath = path.join(articlesDirectory, fileName)
-        const fileContents = fs.readFileSync(fullPath, 'utf8')
+    const markdownFiles = getAllMarkdownFiles(articlesDirectory)
+    const allArticles = markdownFiles
+      .map((filePath) => {
+        const relativePath = path.relative(articlesDirectory, filePath)
+        const slug = relativePath.replace(/\.md$/, '').replace(/\\/g, '/').replace(/\//g, '-')
+        const fileContents = fs.readFileSync(filePath, 'utf8')
         const { data, content } = matter(fileContents)
 
         return {
@@ -45,7 +68,25 @@ export function getAllArticles(): Article[] {
 
 export function getArticleBySlug(slug: string): Article | null {
   try {
-    const fullPath = path.join(articlesDirectory, `${slug}.md`)
+    // First try direct path
+    let fullPath = path.join(articlesDirectory, `${slug}.md`)
+    
+    if (!fs.existsSync(fullPath)) {
+      // If not found, search in subdirectories
+      const markdownFiles = getAllMarkdownFiles(articlesDirectory)
+      const matchingFile = markdownFiles.find(filePath => {
+        const relativePath = path.relative(articlesDirectory, filePath)
+        const fileSlug = relativePath.replace(/\.md$/, '').replace(/\\/g, '/').replace(/\//g, '-')
+        return fileSlug === slug
+      })
+      
+      if (matchingFile) {
+        fullPath = matchingFile
+      } else {
+        return null
+      }
+    }
+    
     const fileContents = fs.readFileSync(fullPath, 'utf8')
     const { data, content } = matter(fileContents)
 

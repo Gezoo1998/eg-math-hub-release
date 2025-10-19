@@ -1,0 +1,20 @@
+<svg width="400" height="300" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="300" fill="#f8fafc"/>
+  <rect x="50" y="50" width="300" height="200" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
+  
+  <!-- Document icon -->
+  <rect x="150" y="100" width="100" height="120" rx="4" fill="white" stroke="#94a3b8"/>
+  <rect x="160" y="110" width="80" height="4" rx="2" fill="#cbd5e1"/>
+  <rect x="160" y="120" width="60" height="4" rx="2" fill="#cbd5e1"/>
+  <rect x="160" y="130" width="70" height="4" rx="2" fill="#cbd5e1"/>
+  <rect x="160" y="140" width="50" height="4" rx="2" fill="#cbd5e1"/>
+  
+  <!-- Math symbols -->
+  <text x="170" y="170" font-family="serif" font-size="24" fill="#f59e0b">∫</text>
+  <text x="190" y="170" font-family="serif" font-size="20" fill="#3b82f6">π</text>
+  <text x="210" y="170" font-family="serif" font-size="18" fill="#10b981">∑</text>
+  
+  <text x="170" y="195" font-family="serif" font-size="16" fill="#6b7280">x² + y² = r²</text>
+  
+  <text x="200" y="240" font-family="Arial, sans-serif" font-size="12" fill="#9ca3af" text-anchor="middle">EG Math Hub</text>
+</svg>
