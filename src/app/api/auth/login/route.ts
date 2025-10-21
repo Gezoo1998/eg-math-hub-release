@@ -5,10 +5,7 @@ import { loginRateLimit, createRateLimitResponse } from '@/lib/rateLimit';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'fallback-secret-key';
 const ADMIN_USERNAME = process.env.ADMIN_USERNAME || 'admin';
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'password';
-
-// Hash the admin password for comparison (in production, store hashed passwords in database)
-const ADMIN_PASSWORD_HASH = bcrypt.hashSync(ADMIN_PASSWORD, 10);
+const ADMIN_PASSWORD_HASH = process.env.ADMIN_PASSWORD_HASH || bcrypt.hashSync('admin123', 10);
 
 export async function POST(request: NextRequest) {
   // Apply rate limiting
