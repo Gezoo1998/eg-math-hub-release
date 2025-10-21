@@ -4,8 +4,9 @@ import path from 'path';
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { slug: string } }
+  context: { params: Promise<{ slug: string }> }
 ) {
+  const params = await context.params;
   try {
     const { searchParams } = new URL(request.url);
     const category = searchParams.get('category');

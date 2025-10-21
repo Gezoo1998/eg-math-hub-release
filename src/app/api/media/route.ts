@@ -32,7 +32,7 @@ export async function GET() {
     // Get all markdown files to check image usage
     const allMarkdownFiles: string[] = []
     
-    function scanForMarkdownFiles(dir: string) {
+    const scanForMarkdownFiles = (dir: string) => {
       if (!fs.existsSync(dir)) return
       
       const items = fs.readdirSync(dir)

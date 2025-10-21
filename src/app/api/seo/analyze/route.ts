@@ -41,7 +41,7 @@ export async function POST(request: NextRequest) {
     let frontMatter: any = {}
 
     // Search for the article in subdirectories
-    function findArticle(dir: string): boolean {
+    const findArticle = (dir: string): boolean => {
       if (!fs.existsSync(dir)) return false
       
       const items = fs.readdirSync(dir)
@@ -108,7 +108,7 @@ export async function POST(request: NextRequest) {
   }
 }
 
-function performSEOAnalysis(frontMatter: any, content: string): SEOAnalysis {
+const performSEOAnalysis = (frontMatter: any, content: string): SEOAnalysis => {
   const issues: SEOIssue[] = []
   const suggestions: string[] = []
   const keywords: KeywordAnalysis[] = []

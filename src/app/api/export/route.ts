@@ -36,7 +36,7 @@ export async function POST(request: NextRequest) {
       const contentDir = path.join(process.cwd(), 'content')
       const articles: any[] = []
 
-      function scanForArticles(dir: string, relativePath = '') {
+      const scanForArticles = (dir: string, relativePath = '') => {
         if (!fs.existsSync(dir)) return
         
         const items = fs.readdirSync(dir)

@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
     let frontMatter: any = {}
 
     // Search for the article in subdirectories
-    function findArticle(dir: string): boolean {
+    const findArticle = (dir: string): boolean => {
       if (!fs.existsSync(dir)) return false
       
       const items = fs.readdirSync(dir)

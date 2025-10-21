@@ -18,6 +18,7 @@
     "@types/jsonwebtoken": "^9.0.10",
     "archiver": "^7.0.1",
     "bcryptjs": "^3.0.2",
+    "critters": "^0.0.23",
     "gray-matter": "^4.0.3",
     "jsonwebtoken": "^9.0.2",
     "katex": "^0.16.9",

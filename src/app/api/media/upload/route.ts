@@ -110,7 +110,7 @@ export async function DELETE(request: NextRequest) {
     const contentDir = path.join(process.cwd(), 'content')
     const usedIn: string[] = []
     
-    function checkFileUsage(dir: string) {
+    const checkFileUsage = (dir: string) => {
       if (!fs.existsSync(dir)) return
       
       const items = fs.readdirSync(dir)
