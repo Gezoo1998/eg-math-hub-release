@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import { SearchBar } from '@/components/SearchBar'
 import { CategoryFilter } from '@/components/CategoryFilter'
-import { ArticleCard } from '@/components/ArticleCard'
+import { LazyArticleGrid } from '@/components/LazyArticleGrid'
 import { Article } from '@/types'
 
 interface HomePageClientProps {
@@ -71,33 +71,8 @@ export function HomePageClient({ initialArticles, categories }: HomePageClientPr
           />
         </div>
 
-        {/* Articles Grid */}
-        <div className="min-h-[400px]">
-          {loading ? (
-            <div className="flex justify-center items-center py-16">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
-            </div>
-          ) : filteredArticles.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filteredArticles.map((article) => (
-                <ArticleCard key={article.slug} article={article} />
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-16">
-              <div className="text-6xl mb-4">📚</div>
-              <h3 className="text-2xl font-semibold text-gray-900 dark:text-white mb-2">
-                لا توجد مقالات
-              </h3>
-              <p className="text-gray-600 dark:text-gray-300">
-                {searchQuery || selectedCategory 
-                  ? 'لم نجد مقالات تطابق البحث أو التصنيف المحدد'
-                  : 'لم يتم إضافة أي مقالات بعد'
-                }
-              </p>
-            </div>
-          )}
-        </div>
+        {/* Articles Grid using LazyArticleGrid */}
+        <LazyArticleGrid articles={filteredArticles} loading={loading} />
       </div>
     </section>
   )

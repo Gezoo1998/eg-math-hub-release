@@ -19,11 +19,28 @@ export default function StructuredData({ type, data }: StructuredDataProps) {
           name: 'EG Math Hub',
           alternateName: 'حيث تلتقي الأفكار بالرياضيات',
           url: baseUrl,
-          description: 'منصة تعليمية متخصصة في الرياضيات باللغة العربية، تقدم مقالات شاملة في الجبر والهندسة والتفاضل والتكامل والإحصاء',
-          inLanguage: 'ar',
+          description: 'منصة تعليمية متخصصة في الرياضيات باللغة العربية، تقدم مقالات شاملة في الجبر والهندسة والتفاضل والتكامل والإحصاء مع شروحات مفصلة وأمثلة عملية',
+          inLanguage: ['ar', 'ar-EG'],
+          audience: {
+            '@type': 'EducationalAudience',
+            educationalRole: 'student'
+          },
+          educationalLevel: ['high school', 'undergraduate', 'graduate'],
+          about: [
+            {
+              '@type': 'Thing',
+              name: 'Mathematics',
+              sameAs: 'https://en.wikipedia.org/wiki/Mathematics'
+            },
+            {
+              '@type': 'Thing', 
+              name: 'Arabic Education',
+              sameAs: 'https://en.wikipedia.org/wiki/Education_in_the_Arab_world'
+            }
+          ],
           potentialAction: {
             '@type': 'SearchAction',
-            target: `${baseUrl}/?search={search_term_string}`,
+            target: `${baseUrl}/dashboard?search={search_term_string}`,
             'query-input': 'required name=search_term_string'
           },
           publisher: {
@@ -32,7 +49,9 @@ export default function StructuredData({ type, data }: StructuredDataProps) {
             url: baseUrl,
             logo: {
               '@type': 'ImageObject',
-              url: `${baseUrl}/images/logo.png`
+              url: `${baseUrl}/images/default-article.svg`,
+              width: 400,
+              height: 400
             }
           }
         }
@@ -40,23 +59,50 @@ export default function StructuredData({ type, data }: StructuredDataProps) {
       case 'organization':
         return {
           '@context': 'https://schema.org',
-          '@type': 'Organization',
+          '@type': 'EducationalOrganization',
           name: 'EG Math Hub',
           alternateName: 'حيث تلتقي الأفكار بالرياضيات',
           url: baseUrl,
-          logo: `${baseUrl}/images/logo.png`,
-          description: 'منصة تعليمية متخصصة في الرياضيات باللغة العربية',
+          logo: {
+            '@type': 'ImageObject',
+            url: `${baseUrl}/images/default-article.svg`,
+            width: 400,
+            height: 400
+          },
+          description: 'منصة تعليمية متخصصة في الرياضيات باللغة العربية، تقدم محتوى تعليمي عالي الجودة في مختلف فروع الرياضيات',
           foundingDate: '2024',
           foundingLocation: {
             '@type': 'Place',
-            name: 'Egypt'
+            name: 'Egypt',
+            sameAs: 'https://en.wikipedia.org/wiki/Egypt'
           },
           areaServed: {
             '@type': 'Place',
             name: 'Worldwide'
           },
-          knowsLanguage: ['ar', 'en'],
+          knowsLanguage: ['ar', 'ar-EG', 'en'],
           educationalCredentialAwarded: 'Mathematics Education',
+          hasOfferCatalog: {
+            '@type': 'OfferCatalog',
+            name: 'Mathematics Courses',
+            itemListElement: [
+              {
+                '@type': 'Course',
+                name: 'Algebra',
+                description: 'دروس شاملة في الجبر'
+              },
+              {
+                '@type': 'Course', 
+                name: 'Geometry',
+                description: 'دروس شاملة في الهندسة'
+              },
+              {
+                '@type': 'Course',
+                name: 'Calculus', 
+                description: 'دروس شاملة في التفاضل والتكامل'
+              }
+            ]
+          },
           sameAs: [
             'https://github.com/eg-math-hub',
             'https://youtube.com/@eg-math-hub',
@@ -72,7 +118,7 @@ export default function StructuredData({ type, data }: StructuredDataProps) {
           '@type': 'Article',
           headline: data.title,
           description: data.excerpt,
-          image: data.image ? `${baseUrl}${data.image}` : `${baseUrl}/images/default-article.jpg`,
+          image: data.image ? `${baseUrl}${data.image}` : `${baseUrl}/images/default-article.svg`,
           datePublished: data.date,
           dateModified: data.date,
           author: {

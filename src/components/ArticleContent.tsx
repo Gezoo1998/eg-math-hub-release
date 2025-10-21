@@ -1,9 +1,11 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { Calendar, Clock, Tag, ArrowLeft, Share2 } from 'lucide-react'
 import { Article } from '@/types'
+import { ContentStructure, extractTableOfContents, addHeadingIds } from './ContentStructure'
 import 'katex/dist/katex.min.css'
 
 interface ArticleContentProps {
@@ -11,7 +13,48 @@ interface ArticleContentProps {
 }
 
 export function ArticleContent({ article }: ArticleContentProps) {
+  // Generate table of contents from article content
+  const tableOfContents = useMemo(() => {
+    return extractTableOfContents(article.content)
+  }, [article.content])
+
+  // Process content with heading IDs
+  const processedContent = useMemo(() => {
+    return addHeadingIds(article.content)
+  }, [article.content])
+
+  // Generate breadcrumbs
+  const breadcrumbs = [
+    { label: article.category, href: `/category/${encodeURIComponent(article.category)}` }
+  ]
+
+  // Generate related links (placeholder - in real app, this would come from API)
+  const relatedLinks = [
+    {
+      title: `مقالات أخرى في ${article.category}`,
+      href: `/category/${encodeURIComponent(article.category)}`,
+      description: `استكشف المزيد من المقالات في تصنيف ${article.category}`
+    }
+  ]
   useEffect(() => {
+    // Track article view
+    const trackView = async () => {
+      try {
+        await fetch('/api/views/increment', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ slug: article.slug }),
+        })
+      } catch (error) {
+        console.error('Error tracking view:', error)
+      }
+    }
+
+    // Track view when component mounts
+    trackView()
+
     // Load KaTeX for math rendering
     const loadKaTeX = async () => {
       if (typeof window !== 'undefined') {
@@ -31,10 +74,10 @@ export function ArticleContent({ article }: ArticleContentProps) {
     }
 
     loadKaTeX()
-  }, [article.content])
+  }, [article.content, article.slug])
 
   const handleShare = async () => {
-    if (navigator.share) {
+    if (typeof window !== 'undefined' && navigator.share) {
       try {
         await navigator.share({
           title: article.title,
@@ -44,7 +87,7 @@ export function ArticleContent({ article }: ArticleContentProps) {
       } catch (error) {
         console.log('Error sharing:', error)
       }
-    } else {
+    } else if (typeof window !== 'undefined' && navigator.clipboard) {
       // Fallback: copy to clipboard
       navigator.clipboard.writeText(window.location.href)
       alert('تم نسخ رابط المقال!')
@@ -52,8 +95,12 @@ export function ArticleContent({ article }: ArticleContentProps) {
   }
 
   return (
-    <article className="py-8 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto">
+    <ContentStructure
+      breadcrumbs={breadcrumbs}
+      tableOfContents={tableOfContents}
+      relatedLinks={relatedLinks}
+    >
+      <article className="py-8">
         {/* Back Button */}
         <div className="mb-8">
           <Link
@@ -119,9 +166,13 @@ export function ArticleContent({ article }: ArticleContentProps) {
         {/* Featured Image */}
         {article.image && (
           <div className="mb-12">
-            <img
+            <Image
               src={article.image}
-              alt={article.title}
+              alt={`الصورة الرئيسية لمقال: ${article.title}`}
+              width={800}
+              height={400}
+              sizes="(max-width: 768px) 100vw, 800px"
+              priority={true}
               className="w-full h-64 md:h-96 object-cover rounded-2xl shadow-lg"
             />
           </div>
@@ -131,7 +182,7 @@ export function ArticleContent({ article }: ArticleContentProps) {
         <div className="prose prose-lg dark:prose-invert max-w-none">
           <div
             className="article-content"
-            dangerouslySetInnerHTML={{ __html: article.content }}
+            dangerouslySetInnerHTML={{ __html: processedContent }}
           />
         </div>
 
@@ -159,7 +210,7 @@ export function ArticleContent({ article }: ArticleContentProps) {
             </button>
           </div>
         </footer>
-      </div>
-    </article>
+      </article>
+    </ContentStructure>
   )
 }

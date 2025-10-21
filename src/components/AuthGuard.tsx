@@ -8,34 +8,49 @@ interface AuthGuardProps {
 }
 
 export default function AuthGuard({ children }: AuthGuardProps) {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
   const router = useRouter();
 
   useEffect(() => {
-    const checkAuth = () => {
-      const authToken = localStorage.getItem('dashboard_auth');
-      if (authToken === 'authenticated') {
-        setIsAuthenticated(true);
-      } else {
+    const checkAuth = async () => {
+      try {
+        const response = await fetch('/api/auth/verify', {
+          method: 'GET',
+          credentials: 'include', // Include cookies in the request
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          if (data.success && data.tokenValid) {
+            setIsAuthenticated(true);
+          } else {
+            setIsAuthenticated(false);
+            router.push('/login');
+          }
+        } else {
+          setIsAuthenticated(false);
+          router.push('/login');
+        }
+      } catch (error) {
+        console.error('Auth verification error:', error);
+        setIsAuthenticated(false);
         router.push('/login');
       }
-      setIsLoading(false);
     };
 
     checkAuth();
   }, [router]);
 
-  if (isLoading) {
+  if (isAuthenticated === null) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-indigo-600"></div>
+        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600"></div>
       </div>
     );
   }
 
   if (!isAuthenticated) {
-    return null;
+    return null; // Will redirect to login
   }
 
   return <>{children}</>;

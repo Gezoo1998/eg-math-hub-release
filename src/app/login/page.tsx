@@ -12,16 +12,29 @@ export default function LoginPage() {
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
     setError('');
+    setLoading(true);
 
-    // Simple authentication check
-    if (username === 'Gezoo' && password === 'Gezoo98_#') {
-      // Store auth token in localStorage
-      localStorage.setItem('dashboard_auth', 'authenticated');
-      router.push('/dashboard');
-    } else {
-      setError('Invalid username or password');
+    try {
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ username, password }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        // Remove localStorage usage - authentication is now handled via HTTP-only cookies
+        router.push('/dashboard');
+      } else {
+        setError(data.error || 'اسم المستخدم أو كلمة المرور غير صحيحة');
+      }
+    } catch (error) {
+      console.error('Login error:', error);
+      setError('حدث خطأ في الاتصال. يرجى المحاولة مرة أخرى.');
     }
     
     setLoading(false);

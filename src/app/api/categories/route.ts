@@ -118,6 +118,11 @@ export async function GET() {
     return NextResponse.json({
       success: true,
       categories
+    }, {
+      headers: {
+        'Cache-Control': 'public, max-age=600, s-maxage=1200, stale-while-revalidate=86400',
+        'ETag': `"categories-${Date.now()}"`,
+      }
     });
 
   } catch (error) {

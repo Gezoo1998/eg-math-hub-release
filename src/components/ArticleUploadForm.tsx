@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
 
 interface Category {
   name: string;
@@ -211,9 +212,11 @@ export default function ArticleUploadForm({ onClose, onSuccess }: ArticleUploadF
                   </p>
                   {imagePreview && (
                     <div className="relative">
-                      <img 
+                      <Image 
                         src={imagePreview} 
-                        alt="Image preview" 
+                        alt="معاينة الصورة المحددة" 
+                        width={128}
+                        height={128}
                         className="w-32 h-32 object-cover rounded-md border border-gray-300 dark:border-gray-600"
                       />
                       <button

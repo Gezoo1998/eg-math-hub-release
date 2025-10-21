@@ -4,9 +4,11 @@ import { ArrowDown } from 'lucide-react'
 
 export function HeroSection() {
   const scrollToArticles = () => {
-    const articlesSection = document.getElementById('articles')
-    if (articlesSection) {
-      articlesSection.scrollIntoView({ behavior: 'smooth' })
+    if (typeof window !== 'undefined') {
+      const articlesSection = document.getElementById('articles')
+      if (articlesSection) {
+        articlesSection.scrollIntoView({ behavior: 'smooth' })
+      }
     }
   }
 

@@ -67,6 +67,11 @@ export async function GET() {
     return NextResponse.json({
       success: true,
       articles: articlesWithPaths
+    }, {
+      headers: {
+        'Cache-Control': 'public, max-age=300, s-maxage=600, stale-while-revalidate=86400',
+        'ETag': `"articles-${Date.now()}"`,
+      }
     });
   } catch (error) {
     console.error('Error fetching articles:', error);

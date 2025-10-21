@@ -32,6 +32,8 @@ export async function GET(
     return new NextResponse(content, {
       headers: {
         'Content-Type': 'text/plain',
+        'Cache-Control': 'public, max-age=3600, s-maxage=7200, stale-while-revalidate=86400',
+        'ETag': `"article-${slug}-${Date.now()}"`,
       },
     });
 

@@ -23,36 +23,88 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
     }
   }
 
+  const baseUrl = 'https://eg-math-hub.vercel.app'
+  const articleUrl = `${baseUrl}/article/${resolvedParams.slug}`
+
   return {
-    title: article.title,
-    description: article.excerpt || article.title,
-    keywords: [article.category, 'رياضيات', 'تعليم', 'عربي', ...article.title.split(' ').slice(0, 5)],
-    authors: [{ name: 'EG Math Hub Team' }],
+    title: `${article.title} | EG Math Hub`,
+    description: article.excerpt || `اكتشف ${article.title} في ${article.category}. شرح مفصل وأمثلة عملية في الرياضيات باللغة العربية.`,
+    keywords: [
+      article.category, 
+      'رياضيات', 
+      'تعليم', 
+      'عربي', 
+      'شرح',
+      'أمثلة',
+      'تمارين',
+      ...article.title.split(' ').slice(0, 5)
+    ],
+    authors: [{ name: 'EG Math Hub Team', url: baseUrl }],
+    creator: 'EG Math Hub',
+    publisher: 'EG Math Hub',
+    category: 'Education',
+    classification: `Mathematics - ${article.category}`,
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-video-preview': -1,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
+    },
     openGraph: {
       title: article.title,
-      description: article.excerpt || article.title,
+      description: article.excerpt || `اكتشف ${article.title} في ${article.category}. شرح مفصل وأمثلة عملية في الرياضيات باللغة العربية.`,
       type: 'article',
+      url: articleUrl,
+      siteName: 'EG Math Hub',
+      locale: 'ar_EG',
       publishedTime: article.date,
+      modifiedTime: article.date,
       authors: ['EG Math Hub'],
       section: article.category,
-      tags: [article.category, 'رياضيات', 'تعليم'],
+      tags: [article.category, 'رياضيات', 'تعليم', 'عربي'],
       images: article.image ? [
         {
-          url: article.image,
+          url: article.image.startsWith('http') ? article.image : `${baseUrl}${article.image}`,
           width: 1200,
           height: 630,
           alt: article.title,
         }
-      ] : undefined,
+      ] : [
+        {
+          url: `${baseUrl}/images/default-article.svg`,
+          width: 1200,
+          height: 630,
+          alt: article.title,
+        }
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: article.title,
-      description: article.excerpt || article.title,
-      images: article.image ? [article.image] : undefined,
+      description: article.excerpt || `اكتشف ${article.title} في ${article.category}. شرح مفصل وأمثلة عملية في الرياضيات باللغة العربية.`,
+      creator: '@eg_math_hub',
+      site: '@eg_math_hub',
+      images: article.image ? [
+        article.image.startsWith('http') ? article.image : `${baseUrl}${article.image}`
+      ] : [`${baseUrl}/images/default-article.svg`],
     },
     alternates: {
-      canonical: `/article/${resolvedParams.slug}`,
+      canonical: articleUrl,
+      languages: {
+        'ar-EG': articleUrl,
+      },
+    },
+    other: {
+      'article:author': 'EG Math Hub',
+      'article:section': article.category,
+      'article:published_time': article.date,
+      'article:modified_time': article.date,
+      'article:tag': [article.category, 'رياضيات', 'تعليم'].join(','),
     },
   }
 }

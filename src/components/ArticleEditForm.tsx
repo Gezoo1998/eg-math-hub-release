@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import Image from 'next/image'
 import { X, Save, Eye } from 'lucide-react'
 
 interface Article {
@@ -202,9 +203,11 @@ export default function ArticleEditForm({ article, onClose, onSuccess }: Article
               {article.image && !imageFile && (
                 <div className="relative">
                   <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">Current image:</p>
-                  <img 
+                  <Image 
                     src={article.image} 
-                    alt="Current article image" 
+                    alt={`الصورة الحالية للمقال: ${article.title}`}
+                    width={128}
+                    height={128}
                     className="w-32 h-32 object-cover rounded-md border border-gray-300 dark:border-gray-600"
                   />
                 </div>

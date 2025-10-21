@@ -8,13 +8,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const articles = await getAllArticles()
   const categories = await getCategories()
   
-  // Static pages
+  // Static pages with better priorities and frequencies
   const staticPages = [
     {
       url: baseUrl,
       lastModified: new Date(),
       changeFrequency: 'daily' as const,
       priority: 1,
+    },
+    {
+      url: `${baseUrl}/dashboard`,
+      lastModified: new Date(),
+      changeFrequency: 'daily' as const,
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/about`,
@@ -24,15 +30,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ]
   
-  // Article pages
+  // Article pages with dynamic lastModified dates
   const articlePages = articles.map((article) => ({
     url: `${baseUrl}/article/${article.slug}`,
     lastModified: new Date(article.date),
-    changeFrequency: 'weekly' as const,
+    changeFrequency: 'monthly' as const,
     priority: 0.9,
   }))
   
-  // Category pages
+  // Category pages with better change frequency
   const categoryPages = categories.map((category) => ({
     url: `${baseUrl}/category/${encodeURIComponent(category)}`,
     lastModified: new Date(),

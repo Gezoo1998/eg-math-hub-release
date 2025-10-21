@@ -15,11 +15,17 @@ export const metadata: Metadata = {
     default: 'EG Math Hub - حيث تلتقي الأفكار بالرياضيات',
     template: '%s | EG Math Hub'
   },
-  description: 'منصة تعليمية متخصصة في الرياضيات باللغة العربية. اكتشف مقالات شاملة في الجبر، الهندسة، التفاضل والتكامل، والإحصاء مع شروحات مفصلة وأمثلة عملية.',
-  keywords: ['رياضيات', 'تعليم', 'عربي', 'جبر', 'هندسة', 'تفاضل', 'تكامل', 'إحصاء', 'مصر'],
-  authors: [{ name: 'EG Math Hub Team' }],
+  description: 'منصة تعليمية متخصصة في الرياضيات باللغة العربية. اكتشف مقالات شاملة في الجبر، الهندسة، التفاضل والتكامل، والإحصاء مع شروحات مفصلة وأمثلة عملية تساعدك على فهم المفاهيم الرياضية بسهولة.',
+  keywords: [
+    'رياضيات', 'تعليم', 'عربي', 'جبر', 'هندسة', 'تفاضل', 'تكامل', 'إحصاء', 'مصر',
+    'تعليم الرياضيات', 'شروحات رياضية', 'أمثلة رياضية', 'مفاهيم رياضية',
+    'mathematics', 'arabic education', 'math tutorials', 'algebra', 'geometry', 'calculus'
+  ],
+  authors: [{ name: 'EG Math Hub Team', url: 'https://eg-math-hub.vercel.app' }],
   creator: 'EG Math Hub',
   publisher: 'EG Math Hub',
+  category: 'Education',
+  classification: 'Mathematics Education Platform',
   formatDetection: {
     email: false,
     address: false,
@@ -28,28 +34,34 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://eg-math-hub.vercel.app'),
   alternates: {
     canonical: '/',
+    languages: {
+      'ar-EG': '/',
+      'en-US': '/en',
+    },
   },
   openGraph: {
     type: 'website',
     locale: 'ar_EG',
     url: 'https://eg-math-hub.vercel.app',
     title: 'EG Math Hub - حيث تلتقي الأفكار بالرياضيات',
-    description: 'منصة تعليمية متخصصة في الرياضيات باللغة العربية',
+    description: 'منصة تعليمية متخصصة في الرياضيات باللغة العربية. اكتشف مقالات شاملة في الجبر، الهندسة، التفاضل والتكامل مع شروحات مفصلة وأمثلة عملية.',
     siteName: 'EG Math Hub',
     images: [
       {
-        url: '/og-image.jpg',
+        url: '/images/default-article.svg',
         width: 1200,
         height: 630,
-        alt: 'EG Math Hub - حيث تلتقي الأفكار بالرياضيات',
+        alt: 'EG Math Hub - منصة تعليمية متخصصة في الرياضيات باللغة العربية',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'EG Math Hub - حيث تلتقي الأفكار بالرياضيات',
-    description: 'منصة تعليمية متخصصة في الرياضيات باللغة العربية',
-    images: ['/og-image.jpg'],
+    description: 'منصة تعليمية متخصصة في الرياضيات باللغة العربية. اكتشف مقالات شاملة في الجبر، الهندسة، التفاضل والتكامل مع شروحات مفصلة وأمثلة عملية.',
+    images: ['/images/default-article.svg'],
+    creator: '@eg_math_hub',
+    site: '@eg_math_hub',
   },
   robots: {
     index: true,

@@ -7,6 +7,7 @@ export interface Article {
   excerpt?: string
   content: string
   readingTime?: number
+  tags?: string[]
 }
 
 export interface ArticleMetadata {

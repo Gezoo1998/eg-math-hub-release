@@ -22,31 +22,72 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
     }
   }
 
+  const baseUrl = 'https://eg-math-hub.vercel.app'
+  const categoryUrl = `${baseUrl}/category/${resolvedParams.category}`
+
   return {
-    title: `${decodedCategory} - مقالات الرياضيات`,
-    description: `اكتشف جميع مقالات ${decodedCategory} في حيث تلتقي الأفكار بالرياضيات. مقالات شاملة ومفصلة باللغة العربية مع أمثلة عملية وشروحات واضحة.`,
-    keywords: [decodedCategory, 'رياضيات', 'تعليم', 'عربي', 'مقالات', 'شروحات'],
+    title: `${decodedCategory} - مقالات الرياضيات | EG Math Hub`,
+    description: `اكتشف جميع مقالات ${decodedCategory} في EG Math Hub. مقالات شاملة ومفصلة باللغة العربية مع أمثلة عملية وشروحات واضحة في ${decodedCategory}. ${articles.length} مقال متاح.`,
+    keywords: [
+      decodedCategory, 
+      'رياضيات', 
+      'تعليم', 
+      'عربي', 
+      'مقالات', 
+      'شروحات',
+      'أمثلة',
+      'تمارين',
+      'دروس'
+    ],
+    authors: [{ name: 'EG Math Hub Team', url: baseUrl }],
+    creator: 'EG Math Hub',
+    publisher: 'EG Math Hub',
+    category: 'Education',
+    classification: `Mathematics - ${decodedCategory}`,
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-video-preview': -1,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
+    },
     openGraph: {
       title: `${decodedCategory} - مقالات الرياضيات`,
-      description: `اكتشف جميع مقالات ${decodedCategory} في حيث تلتقي الأفكار بالرياضيات`,
+      description: `اكتشف جميع مقالات ${decodedCategory} في EG Math Hub. ${articles.length} مقال شامل ومفصل باللغة العربية مع أمثلة عملية وشروحات واضحة.`,
       type: 'website',
+      url: categoryUrl,
+      siteName: 'EG Math Hub',
+      locale: 'ar_EG',
       images: [
         {
-          url: '/og-category.jpg',
+          url: `${baseUrl}/images/default-article.svg`,
           width: 1200,
           height: 630,
-          alt: `مقالات ${decodedCategory}`,
+          alt: `مقالات ${decodedCategory} - EG Math Hub`,
         }
       ],
     },
     twitter: {
       card: 'summary_large_image',
       title: `${decodedCategory} - مقالات الرياضيات`,
-      description: `اكتشف جميع مقالات ${decodedCategory} في حيث تلتقي الأفكار بالرياضيات`,
-      images: ['/og-category.jpg'],
+      description: `اكتشف جميع مقالات ${decodedCategory} في EG Math Hub. ${articles.length} مقال شامل ومفصل باللغة العربية.`,
+      creator: '@eg_math_hub',
+      site: '@eg_math_hub',
+      images: [`${baseUrl}/images/default-article.svg`],
     },
     alternates: {
-      canonical: `/category/${resolvedParams.category}`,
+      canonical: categoryUrl,
+      languages: {
+        'ar-EG': categoryUrl,
+      },
+    },
+    other: {
+      'article:section': decodedCategory,
+      'article:tag': [decodedCategory, 'رياضيات', 'تعليم'].join(','),
     },
   }
 }
